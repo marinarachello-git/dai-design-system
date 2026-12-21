@@ -1,18 +1,18 @@
 ---
 id: dropdown
 name: Dropdown
-version: 0.1.0
+version: 0.2.0
 format: 2
-lifecycle: backlog
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
-  requirements: in_progress
-  design_specs: not_started
+  requirements: complete
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/qorF02tS7JvhGVtgM3atPx/CRD-DS-workflow-starter--Copy-?node-id=2015-358
 docs_site:
 related_crds:
   dependency: []
@@ -170,7 +170,6 @@ Forms · filter and toolbar rows · tables · modals and drawers
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Which tokens does Dropdown bind: existing Semantic tokens, or a new `input` Component set? | Designer | Before design specs start | Open |
 
 ## Notes
 
@@ -182,6 +181,18 @@ Forms · filter and toolbar rows · tables · modals and drawers
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| size | Variant | medium | medium, small | |
+| state | Variant | default | default, hover, focus, open, error, disabled | Hover, focus and open come from interaction (S1); only error and disabled are set by the consumer |
+| filled | Variant | false | false, true | Figma-only — don't build. Shows the placeholder or a chosen value (F2) |
+| Show label | Boolean | true | | Off hides the label visually; it still names the field (A7) |
+| Label | Text | Label | | |
+| Show leading icon | Boolean | false | | |
+| Leading icon | Instance swap | icon/pin | Icons | |
+| Placeholder | Text | Select | | Replaces the default placeholder (C1, C2) |
+| Value | Text | Option 2 | | |
+| Show helper text | Boolean | false | | |
+| Helper text | Text | Helper text | | |
+| Error message | Text | Choose an option | | Shown in the error state only (S2) |
 
 ## Design decisions
 
@@ -195,6 +206,17 @@ Forms · filter and toolbar rows · tables · modals and drawers
   they're noise in the list. Designer's call over the recommendation to allow disabled options
 * 2026-12-21: Small size is for dense layouts: filter rows and tables (F4)
 * 2026-12-21: The label can be hidden (F7) so Dropdown fits filter rows and table cells
+* 2026-12-21: Dropdown binds a new `input` Component token set, because inputs carry many
+  states; Text field should reuse it. Designer's call, closing the tokens open question
+* 2026-12-21: `input` tokens name the part (field, option) where the convention puts a variant,
+  because Dropdown has no variants in that sense
+* 2026-12-21: Dropdown uses DAI's own colours, not the concept's, which came from another
+  library
+* 2026-12-21: The highlighted option has a neutral fill plus a focus-colour start edge, so the
+  keyboard position meets non-text contrast while the text stays readable
+* 2026-12-21: The selected option has the accent tint and the check icon, so it stays distinct
+  from the highlighted one when both apply (S5, S6)
+* 2026-12-21: The leading icon defaults to a pin, added to the Icons page for location fields
 
 ---
 
