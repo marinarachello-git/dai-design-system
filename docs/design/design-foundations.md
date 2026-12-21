@@ -126,6 +126,21 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+Recorded at setup (2026-12-21). The CRD skills read this to pitch the interview.
+
+- **Role:** product designer with some design system experience. Explain system concepts
+  (token tiers, composition) briefly as they come up; skip the basics.
+- **Platforms:** web only, responsive across desktop, tablet and mobile.
+- **First component:** Dropdown, as one composite CRD covering trigger, menu and option. Concept
+  sketch on the Dropdown page of the component library file.
+- **Challenge style:** direct and brisk. Short questions, a clear recommendation, quick
+  pushback. Still ask for a reason when a recommendation isn't taken.
+- **Set aside:** the Checkbox page and the `control/*` tokens in the Component collection
+  aren't the designer's work. Don't build on them or treat them as precedent unless the designer
+  says so.
+
 ---
 
 # Part 2 · Working in Figma

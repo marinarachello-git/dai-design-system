@@ -17,7 +17,7 @@ if that differs.
 
 | Term | Means | Also called |
 |---|---|---|
-| *Example (Acme):* Shelf | The horizontal scrolling row of cards on a home screen | `Carousel` in the code |
+| DAI | The design system's name | `dai-design-system` repo |
 
 # Part 2 · Kit terms
 
