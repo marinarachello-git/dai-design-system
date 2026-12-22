@@ -1,7 +1,7 @@
 ---
 id: dropdown
 name: Dropdown
-version: 0.2.0
+version: 0.3.0
 format: 2
 lifecycle: active
 tier: core
@@ -9,15 +9,15 @@ composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: in_progress
+  design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/qorF02tS7JvhGVtgM3atPx/CRD-DS-workflow-starter--Copy-?node-id=2015-358
 docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 ---
 
 # CRD: Dropdown
@@ -249,6 +249,7 @@ Forms · filter and toolbar rows · tables · modals and drawers
 **Patterns:**
 
 * Medium size in forms; small in filter rows and tables
+* Avoid the small size on screens people mostly use by touch: it's a small target for a finger
 * Keep the label visible in forms. Hide it only in filter rows and table cells, where a column
   header or nearby text already says what it is
 * Use the leading icon only where it helps people recognise the field faster, such as a pin for
@@ -265,3 +266,12 @@ Forms · filter and toolbar rows · tables · modals and drawers
   something is wrong
 
 ## Gotchas
+
+* A hidden label still needs real text: screen readers announce it as the field's name, so an
+  empty one leaves the field unnamed (A7)
+* Tab picks the highlighted option: someone arrowing through the menu and tabbing away changes
+  the value, and form logic should treat that as a choice (B7)
+* Don't build a "filled" prop: the field shows the placeholder or the chosen option on its own
+  (Properties in Figma, filled)
+* Inside a table, modal or drawer, a menu built inside the clipping container gets cut off at
+  its edge (B13)
